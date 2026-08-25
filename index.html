@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Озвучка</title>
+    <style>
+        body {
+            background: #0a0a0f;
+            color: white;
+            font-family: Arial;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            background: #1a1a2e;
+            color: white;
+            border: 1px solid #2a2a3e;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Озвучка текста</h2>
+    
+    <textarea id="text" placeholder="Введите текст..."></textarea>
+    
+    <button onclick="speak()">Озвучить</button>
+    
+    <script>
+        function speak() {
+            speechSynthesis.cancel();
+            
+            var text = document.getElementById('text').value;
+            
+            if (!text) {
+                alert('Введите текст!');
+                return;
+            }
+            
+            var utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ru-RU';
+            utterance.pitch = 1.35;
+            utterance.rate = 0.95;
+            
+            speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
